@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>年輪的故事：樹輪年代學 - 學習頁面</title>
+    <style>
+        /* --- 基礎樣式與版面 --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #007bff;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #28a745;
+            border-left: 5px solid #28a745;
+            padding-left: 10px;
+            margin-top: 40px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+
+        /* --- 學生資訊欄位 --- */
+        .student-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+        }
+        .student-info label {
+            font-weight: bold;
+            color: #495057;
+            white-space: nowrap;
+        }
+        .student-info input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 120px;
+        }
+
+        /* --- 關鍵字顏色標示 --- */
+        .keyword-red { color: #dc3545; font-weight: bold; } 
+        .keyword-blue { color: #007bff; font-weight: bold; } 
+        .keyword-green { color: #28a745; font-weight: bold; } 
+        .keyword-purple { color: #6f42c1; font-weight: bold; } 
+        .keyword-orange { color: #fd7e14; font-weight: bold; } 
+
+        /* --- 文本與問題並列佈局 --- */
+        .discussion-section {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            background-color: #fcfcfc;
+        }
+        
+        .text-and-question {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #eee;
+        }
+        .text-and-question:last-of-type {
+            border-bottom: none;
+        }
+
+        .lesson-text {
+            flex: 2; 
+        }
+
+        .discussion-question {
+            flex: 1; 
+            padding-left: 15px;
+            border-left: 3px solid #ffc107;
+        }
+
+        .discussion-question strong {
+            display: block;
+            margin-bottom: 10px;
+            color: #c08500;
+        }
+
+        .question-hint {
+            font-size: 0.9em;
+            color: #6c757d;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .answer-box {
+            width: 100%;
+            height: 80px;
+            padding: 8px;
+            border: 1px solid #adb5bd;
+            border-radius: 4px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        /* --- 圖片展示區 --- */
+        .image-gallery {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 40px 0;
+            gap: 20px;
+        }
+
+        .image-gallery img {
+            max-width: 48%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- 檢查答案與狀態指示 --- */
+        .check-status {
+            text-align: right;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .status-indicator {
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        .status-unanswered { background-color: #ffc107; color: #333; }
+        .status-answered { background-color: #28a745; color: white; }
+        
+        /* --- 提交按鈕樣式 --- */
+        .submit-area {
+            text-align: center;
+            margin: 40px 0;
+            padding: 20px;
+            border-top: 1px solid #ccc;
+        }
+
+        .btn-submit {
+            padding: 15px 35px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: white;
+            background-color: #dc3545; 
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, opacity 0.2s;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            background-color: #c82333;
+        }
+
+        .btn-submit:disabled {
+            background-color: #adb5bd;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* --- 提示框樣式 --- */
+        #submit-message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+        .message-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .message-error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        
+        /* --- 頁尾導覽區塊 --- */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            transition: background-color 0.2s, opacity 0.2s;
+        }
+
+        .nav-prev {
+            background-color: #6c757d;
+        }
+
+        .nav-next {
+            background-color: #007bff;
+        }
+
+        .nav-next:hover:not(:disabled) {
+            background-color: #0056b3;
+        }
+
+        .nav-next:disabled {
+            background-color: #adb5bd;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>年輪的故事 - 樹輪年代學</h1>
+        
+        <form id="submissionForm">
+            
+            <div class="student-info">
+                <label for="class">班級：<input type="text" id="class" name="class" placeholder="必填" required oninput="updateCompletionStatus()"></label>
+                <label for="number">座號：<input type="text" id="number" name="number" placeholder="必填" required oninput="updateCompletionStatus()"></label>
+                <label for="name">姓名：<input type="text" id="name" name="name" placeholder="必填" required oninput="updateCompletionStatus()"></label>
+            </div>
+            
+            <section class="discussion-section">
+                
+                <div class="text-and-question">
+                    <div class="lesson-text">
+                        <h2>提琴與太陽黑子</h2>
+                        <p>
+                            近些年來世界古典<span class="keyword-red">提琴</span>拍賣價格驚人，讓人們看到了收藏的價值。如阿馬蒂家族、安東尼奧·斯特拉迪瓦里、瓜爾內裡家族、施泰納、瓜達尼尼等著名<span class="keyword-red">提琴</span>大師製作的<span class="keyword-red">提琴</span>價格是非常<span class="keyword-red">昂貴</span>。而這些名琴幾乎都是在<span class="keyword-purple">十八世紀初(西元 1690 年至西元 1750 年)</span><span class="keyword-red">製作完成</span>的。
+                        </p>
+                    </div>
+                    <div class="discussion-question">
+                        <strong>🤔 討論問題 1</strong>
+                        <p>為什麼目前認為最好的<span class="keyword-red">提琴</span>皆是在<span class="keyword-purple">西元 1690 年至西元 1750 年</span>製作完成的，以我們現代的科學與工藝，製作不出更好的琴嗎?</p>
+                        <div class="question-hint">建議與方向：請根據第三段文本，思考影響提琴品質的關鍵因素是<span class="keyword-red">木材材質</span>還是製作技術？</div>
+                        <textarea id="answer1" name="answer1" class="answer-box" placeholder="請在此處作答..." oninput="updateCompletionStatus()"></textarea>
+                        <div class="check-status">
+                            狀態: <span id="status1" class="status-indicator status-unanswered" data-status="未完成">未完成</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-and-question">
+                    <div class="lesson-text">
+                        <h2>樹輪年代學的建立</h2>
+                        <p>
+                            關於這個問題，科學家也提出了不同的看法。這是一個跟「<span class="keyword-blue">年輪(樹輪)</span>」有關的故事。1984 年，天文學家帕西瓦爾·羅威爾指派天文學家<span class="keyword-orange">安德魯·道格拉斯</span>（A. E. Douglass），前往亞利桑那州旗竿市建立天文台。道格拉斯發現用來建造天文臺的<span class="keyword-red">木材</span>，橫剖面上有個相同寬度的<span class="keyword-blue">樹輪</span>，身為天文學家的他，為了證實<span class="keyword-purple">太陽黑子</span>活動是以 <span class="keyword-purple">11 年為周期</span>，意外發現當地<span class="keyword-blue">樹輪</span>寬窄形態也有著 <span class="keyword-purple">11 年週期</span>類似的變化，故而聯想到<span class="keyword-blue">樹輪</span>可能反應出<span class="keyword-green">氣候變化</span>，因而建立<span class="keyword-blue">樹輪學</span>的基本原理與方法，開始了<span class="keyword-blue">樹輪</span>相關的系統研究，奠定了當代的<span class="keyword-blue">樹輪年代學</span>的基礎。
+                        </p>
+                        <p>
+                            科學家發現，大約在 <span class="keyword-purple">1645 年至 1715 年</span>，當時的<span class="keyword-purple">太陽黑子活動非常罕見</span>，而我們從近一千年地表氣溫變化的資料來看，約在 <span class="keyword-purple">1650 年至 1750 年間</span>，<span class="keyword-purple">全球氣溫出現下降的現象</span>，這段時間，樹木生長緩慢，<span class="keyword-blue">樹輪</span>顏色較深，<span class="keyword-green">質地緊密材質強韌</span>，正是製作<span class="keyword-red">提琴</span>最好的<span class="keyword-red">材料</span>。即使現在<span class="keyword-purple">太陽黑子</span>也是處於活動<span class="keyword-purple">罕見時期</span>，但是<span class="keyword-green">地表溫度卻不見下降</span>，所以，即使我們現在擁有更高科技與藝術，我們也沒有那麼適合的<span class="keyword-red">木材材質</span>來製作<span class="keyword-red">提琴</span>了。
+                        </p>
+                    </div>
+                    <div class="discussion-question">
+                        <strong>🤔 討論問題 2</strong>
+                        <p>為什麼一樣處於<span class="keyword-purple">太陽黑子活動罕見時期</span>，現今的溫度卻沒有與<span class="keyword-purple">西元 1650 年至 1750 年間</span>一樣低溫呢?</p>
+                        <div class="question-hint">建議與方向：思考西元 1750 年至今，人類活動對<span class="keyword-green">地表氣溫變化</span>造成的影響有哪些？這與<span class="keyword-purple">太陽黑子</span>的自然週期變化相比，哪個影響更大？</div>
+                        <textarea id="answer2" name="answer2" class="answer-box" placeholder="請在此處作答..." oninput="updateCompletionStatus()"></textarea>
+                        <div class="check-status">
+                            狀態: <span id="status2" class="status-indicator status-unanswered" data-status="未完成">未完成</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="image-gallery">
+                    <img src="4_1.png" alt="樹輪樣貌與寬窄圖">
+                    <img src="4_2.png" alt="樹輪年代學應用圖">
+                </div>
+                
+                <div class="text-and-question">
+                    <div class="lesson-text">
+                        <h2>樹輪學的應用與斷層</h2>
+                        <p>
+                            其實，<span class="keyword-orange">道格拉斯</span>並非史上第一個研究<span class="keyword-blue">樹輪</span>的科學家，在<span class="keyword-purple">西元 1500 年</span>，廣博多學的<span class="keyword-orange">李奧納多·達文西</span>（Leonardo da Vinci）就曾指出<span class="keyword-blue">樹輪數目</span>可以代表這棵樹的年齡，而<span class="keyword-blue">樹輪寬窄</span>與其形成時期的<span class="keyword-green">氣候</span>之間有著密切關係，因此他還以<span class="keyword-blue">樹輪寬度</span>來推論當地歷年降雨的情形。
+                        </p>
+                        <p>
+                            1914 年，來自美國自然史博物館的克拉克·韋士勒找上<span class="keyword-orange">道格拉斯</span>，希望能用<span class="keyword-blue">年輪定年</span>的方法來估計美國西南方原住民<span class="keyword-orange">遺址的年代</span>，這項成功的計畫延續 15 年。除了用來研究<span class="keyword-green">氣候變化的模式</span>和<span class="keyword-orange">考古遺跡的年代</span>，<span class="keyword-blue">樹輪年代學</span>還可以用來推估冰河移動和火山噴發的時間。
+                        </p>
+                    </div>
+                    <div class="discussion-question">
+                        <strong>🤔 討論問題 3</strong>
+                        <p><span class="keyword-red">木材與樹輪</span>在我們的生活中天天可見，從<span class="keyword-orange">李奧納多·達文西</span>的發現一直到<span class="keyword-orange">道格拉斯</span>研究發現，這中間經過了 500 年，這 500 年間似乎是<span class="keyword-blue">樹輪研究的斷層時期</span>，為什麼這 500 年間，沒有人去從事<span class="keyword-blue">樹輪的研究</span>呢?</p>
+                        <div class="question-hint">建議與方向：思考早期科學研究的<span class="keyword-orange">工具</span>與<span class="keyword-orange">目的</span>。這類研究需要大量的<span class="keyword-blue">樹輪樣本</span>、<span class="keyword-green">測量工具</span>，以及能夠大規模應用<span class="keyword-blue">樹輪年代學</span>的**實際需求** (例如考古定年或長期氣候分析)。</div>
+                        <textarea id="answer3" name="answer3" class="answer-box" placeholder="請在此處作答..." oninput="updateCompletionStatus()"></textarea>
+                        <div class="check-status">
+                            狀態: <span id="status3" class="status-indicator status-unanswered" data-status="未完成">未完成</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </form>
+
+        <div class="submit-area">
+            <button id="submit-btn" class="btn-submit" disabled onclick="submitAnswer()">提交答案並送出紀錄</button>
+            <div id="submit-message" style="display: none;"></div>
+        </div>
+
+        <div class="navigation">
+            <a href="3.html" class="nav-btn nav-prev">← 上一頁</a>
+            <a href="./5.html" id="next-page-btn" class="nav-btn nav-next disabled" disabled>下一頁 →</a>
+        </div>
+    </div>
+
+    <script>
+        // *** Apps Script 部署 URL ***
+        const GAS_URL = 'https://script.google.com/macros/s/AKfycbzo5nOHhC-FqlU2BF4yN0qInJjbTW4HCuDNUUfFh2ef2yeRIclsFHvf9-4huauFi35w/exec'; 
+        // -----------------------------
+
+        const requiredInputs = ['class', 'number', 'name'];
+        const requiredAnswers = ['answer1', 'answer2', 'answer3'];
+        const nextButton = document.getElementById('next-page-btn');
+        const submitButton = document.getElementById('submit-btn');
+        const submitMessage = document.getElementById('submit-message');
+
+        /**
+         * 檢查並更新所有輸入和作答的完成狀態，並控制導航與提交按鈕
+         */
+        function updateCompletionStatus() {
+            let allInfoFilled = true;
+            let allAnswersFilled = true;
+            const MIN_CHARS = 10; // 討論題最低字數要求
+
+            // 1. 檢查學生資訊 (必須填寫)
+            requiredInputs.forEach(id => {
+                const input = document.getElementById(id);
+                if (!input || input.value.trim() === '') {
+                    allInfoFilled = false;
+                }
+            });
+
+            // 2. 檢查討論區作答 (必須超過最低字數)
+            requiredAnswers.forEach((id, index) => {
+                const textarea = document.getElementById(id);
+                const statusElement = document.getElementById(`status${index + 1}`);
+                
+                // 檢查 textarea 是否存在以及內容長度
+                if (!textarea || textarea.value.trim().length < MIN_CHARS) { 
+                    allAnswersFilled = false;
+                    // 如果元素存在，則更新狀態
+                    if (statusElement) {
+                        statusElement.textContent = '未完成';
+                        statusElement.className = 'status-indicator status-unanswered';
+                        statusElement.dataset.status = '未完成';
+                    }
+                } else {
+                    if (statusElement) {
+                        statusElement.textContent = '已完成';
+                        statusElement.className = 'status-indicator status-answered';
+                        statusElement.dataset.status = '已完成';
+                    }
+                }
+            });
+
+            // 3. 控制提交按鈕
+            // 只有當基本資料和所有答案都填寫完畢才允許提交
+            if (allInfoFilled && allAnswersFilled) {
+                // 如果按鈕尚未被標記為「已提交解鎖」，則啟用提交按鈕
+                if (!nextButton.classList.contains('unlocked-by-submission')) {
+                     submitButton.disabled = false;
+                }
+            } else {
+                submitButton.disabled = true;
+            }
+        }
+
+        /**
+         * 提交資料到 Google Apps Script Web App
+         */
+        async function submitAnswer() {
+            if (submitButton.disabled) return;
+            
+            submitButton.disabled = true;
+            submitButton.textContent = '提交中...請稍候';
+            submitMessage.style.display = 'none';
+
+            // 收集表單數據
+            const data = {
+                class: document.getElementById('class').value,
+                number: document.getElementById('number').value,
+                name: document.getElementById('name').value,
+                answer1: document.getElementById('answer1').value,
+                answer2: document.getElementById('answer2').value,
+                answer3: document.getElementById('answer3').value,
+                status1: document.getElementById('status1').dataset.status, 
+                status2: document.getElementById('status2').dataset.status,
+                status3: document.getElementById('status3').dataset.status
+            };
+            
+            const formData = new URLSearchParams(data).toString();
+
+            try {
+                const response = await fetch(GAS_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData,
+                });
+
+                const resultText = await response.text();
+                let result;
+
+                try {
+                    result = JSON.parse(resultText);
+                } catch (e) {
+                    result = { result: 'error', message: 'Apps Script 返回非JSON響應或格式錯誤。' };
+                }
+
+                if (result.result === 'success') {
+                    // 成功提交
+                    submitMessage.className = 'message-success';
+                    submitMessage.innerHTML = '✅ **提交成功！** 您的答案已記錄。';
+                    
+                    // 鎖定所有作答欄位和提交按鈕，防止重複提交
+                    lockSubmission(true);
+                    
+                    // 解鎖下一頁按鈕
+                    nextButton.disabled = false;
+                    nextButton.classList.remove('disabled');
+                    nextButton.classList.add('unlocked-by-submission'); 
+
+                } else {
+                    // 提交失敗 (GAS 邏輯錯誤或試算表問題)
+                    submitMessage.className = 'message-error';
+                    submitMessage.innerHTML = `❌ **提交失敗！** 錯誤訊息: ${result.message || resultText}`;
+                    submitButton.disabled = false; // 允許重試
+                }
+            } catch (error) {
+                // 網路錯誤
+                submitMessage.className = 'message-error';
+                submitMessage.innerHTML = `❌ **網路錯誤！** 請檢查連線並重試。(${error.message})`;
+                submitButton.disabled = false; // 允許重試
+            } finally {
+                submitMessage.style.display = 'block';
+                submitButton.textContent = '提交答案並送出紀錄';
+            }
+        }
+
+        /**
+         * 鎖定或解鎖所有輸入欄位
+         * @param {boolean} lock 是否鎖定
+         */
+        function lockSubmission(lock) {
+            document.querySelectorAll('#submissionForm input, #submissionForm textarea').forEach(input => {
+                input.disabled = lock;
+            });
+        }
+
+
+        // 頁面載入時：初始化狀態檢查並設定按鈕狀態
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCompletionStatus();
+            // 確保下一頁按鈕初始鎖定
+            nextButton.disabled = true;
+            nextButton.classList.add('disabled');
+
+            // 確保所有表單元素變動都會觸發狀態檢查
+            document.querySelectorAll('#submissionForm input, #submissionForm textarea').forEach(element => {
+                element.addEventListener('input', updateCompletionStatus);
+            });
+        });
+
+    </script>
+</body>
+</html>

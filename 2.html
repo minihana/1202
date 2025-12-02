@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>植物的運輸：莖內維管束的排列 - 學習頁面</title>
+    <style>
+        /* --- 基礎樣式與版面 (與 1.html 保持一致) --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #007bff;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #28a745;
+            border-left: 5px solid #28a745;
+            padding-left: 10px;
+            margin-top: 40px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+
+        /* --- 關鍵字顏色標示 --- */
+        .keyword-blue { color: #007bff; font-weight: bold; } /* 維管束, 環狀排列, 散生排列 */
+        .keyword-green { color: #28a745; font-weight: bold; } /* 韌皮部, 木質部 */
+        .keyword-red { color: #dc3545; font-weight: bold; } /* 形成層 */
+        .keyword-purple { color: #6f42c1; font-weight: bold; } /* 向日葵, 榕樹, 玉米, 水稻 */
+
+        /* --- 內容與圖片並列佈局 --- */
+        .content-with-image {
+            display: flex;
+            align-items: flex-start; /* 讓圖片從上方開始對齊 */
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+        .content-with-image:last-of-type {
+            border-bottom: none;
+        }
+
+        .text-content {
+            flex: 2; /* 文本佔較大空間 */
+        }
+
+        .image-content {
+            flex: 1; /* 圖片佔較小空間 */
+            max-width: 300px;
+            text-align: center;
+        }
+        
+        .image-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- 練習題樣式 --- */
+        .quiz-section {
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            border: 1px solid #ced4da;
+        }
+
+        .question-box {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background-color: #fff;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #495057;
+        }
+
+        /* 選項與輸入框 */
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 8px;
+        }
+        
+        label {
+            display: block;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+
+        /* 按鈕樣式 */
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+            transition: background-color 0.2s, opacity 0.2s;
+        }
+
+        .btn-check {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-check:disabled {
+            background-color: #adb5bd;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-redo {
+            background-color: #ffc107;
+            color: #333;
+            margin-left: 10px;
+        }
+        
+        /* --- 回饋區塊樣式 (正確/錯誤) --- */
+        .feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none; /* 初始隱藏 */
+            transition: all 0.3s ease;
+        }
+
+        /* 正確樣式 (綠色) */
+        .correct {
+            border: 2px solid #28a745; /* 綠框 */
+            background-color: #d4edda; /* 綠底 */
+            color: #155724;
+        }
+
+        /* 錯誤樣式 (紅色) */
+        .incorrect {
+            border: 2px solid #dc3545; /* 紅框 */
+            background-color: #f8d7da; /* 紅底 */
+            color: #721c24;
+        }
+
+        /* --- 頁尾導覽區塊 --- */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            transition: background-color 0.2s, opacity 0.2s;
+        }
+
+        .nav-prev {
+            background-color: #6c757d;
+        }
+        
+        .nav-prev:hover {
+            background-color: #5a6268;
+        }
+
+        .nav-next {
+            background-color: #007bff;
+        }
+
+        .nav-next:hover:not(:disabled) {
+            background-color: #0056b3;
+        }
+
+        .nav-next:disabled {
+            background-color: #adb5bd;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>植物的運輸：莖內維管束的排列</h1>
+
+        <section class="content-with-image">
+            <div class="text-content">
+                <h2>維管束的環狀排列</h2>
+                <p>
+                    不同的植物，莖內<span class="keyword-blue">維管束</span>的排列方式也不同，例如<span class="keyword-purple">向日葵</span>與<span class="keyword-purple">榕樹</span>等植物，其莖內<span class="keyword-blue">維管束</span>呈<span class="keyword-blue">環狀排列</span>，且<span class="keyword-green">韌皮部</span>與<span class="keyword-green">木質部</span>之間還有<span class="keyword-red">形成層</span>。
+                </p>
+            </div>
+            <div class="image-content">
+                <img src="2_1.png" alt="莖內維管束環狀排列示意圖 (如向日葵)">
+            </div>
+        </section>
+
+        <section class="content-with-image">
+            <div class="text-content">
+                <h2>維管束的散生排列與形成層功能</h2>
+                <p>
+                    <span class="keyword-red">形成層</span>可以進行細胞分裂，向外增生新的<span class="keyword-green">韌皮部</span>細胞，向內增生新的<span class="keyword-green">木質部</span>細胞，使莖不斷<span class="keyword-red">加粗生長</span>。<br>
+                    <span class="keyword-purple">玉米</span>與<span class="keyword-purple">水稻</span>等植物，其莖內<span class="keyword-blue">維管束</span>呈<span class="keyword-blue">散生排列</span>，通常不具<span class="keyword-red">形成層</span>。
+                </p>
+            </div>
+            <div class="image-content">
+                <img src="2_2.png" alt="莖內維管束散生排列示意圖 (如玉米)">
+            </div>
+        </section>
+
+
+        <section class="quiz-section">
+            <h2>🧪 互動練習題</h2>
+            
+            <div class="question-box" id="q1">
+                <div class="question-text">Q1. 哪些植物的莖內維管束通常**不具**形成層？ (可複選)</div>
+                <label><input type="checkbox" name="q1_option" value="A"> A. 向日葵</label>
+                <label><input type="checkbox" name="q1_option" value="B"> B. 榕樹</label>
+                <label><input type="checkbox" name="q1_option" value="C"> C. 玉米</label>
+                <label><input type="checkbox" name="q1_option" value="D"> D. 水稻</label>
+                <button class="btn btn-check" onclick="checkAnswer(1, ['C', 'D'])">檢查答案</button>
+                <button class="btn btn-redo" onclick="redoQuestion(1)" style="display: none;">重做本題</button>
+                <div class="feedback" id="feedback1"></div>
+            </div>
+
+            <div class="question-box" id="q2">
+                <div class="question-text">Q2. 請將形成層增生的細胞填入正確的位置：</div>
+                <p>
+                    形成層向<input type="number" id="q2_input1" min="1" max="2" style="width: 40px; text-align: center;"> (1: 外, 2: 內) 增生<span class="keyword-green">韌皮部</span>細胞。<br>
+                    形成層向<input type="number" id="q2_input2" min="1" max="2" style="width: 40px; text-align: center;"> (1: 外, 2: 內) 增生<span class="keyword-green">木質部</span>細胞。
+                </p>
+                <button class="btn btn-check" onclick="checkAnswer(2, [1, 2])">檢查答案</button>
+                <button class="btn btn-redo" onclick="redoQuestion(2)" style="display: none;">重做本題</button>
+                <div class="feedback" id="feedback2"></div>
+            </div>
+
+            <div class="question-box" id="q3">
+                <div class="question-text">Q3. 具有<span class="keyword-red">形成層</span>的植物，其莖內的<span class="keyword-blue">維管束</span>排列方式呈<span class="keyword-blue">什麼</span>狀？ (兩個字)</div>
+                <input type="text" id="q3_input" placeholder="請輸入答案" style="padding: 5px;">
+                <button class="btn btn-check" onclick="checkAnswer(3, '環狀')">檢查答案</button>
+                <button class="btn btn-redo" onclick="redoQuestion(3)" style="display: none;">重做本題</button>
+                <div class="feedback" id="feedback3"></div>
+            </div>
+
+            <div class="question-box" id="q4">
+                <div class="question-text">Q4. 下列哪一種排列方式的莖通常**不會**明顯加粗？</div>
+                <label><input type="radio" name="q4_option" value="A"> A. 維管束環狀排列</label>
+                <label><input type="radio" name="q4_option" value="B"> B. 具有形成層</label>
+                <label><input type="radio" name="q4_option" value="C"> C. 維管束散生排列</label>
+                <button class="btn btn-check" onclick="checkAnswer(4, 'C')">檢查答案</button>
+                <button class="btn btn-redo" onclick="redoQuestion(4)" style="display: none;">重做本題</button>
+                <div class="feedback" id="feedback4"></div>
+            </div>
+            
+            <p style="text-align: center; font-style: italic; color: #555;">(您已答對 <span id="correct-count">0</span> / 4 題)</p>
+        </section>
+
+        <div class="navigation">
+            <a href="1.html" class="nav-btn nav-prev">← 上一頁</a>
+            <a href="./3.html" id="next-page-btn" class="nav-btn nav-next disabled" disabled>下一頁 →</a>
+        </div>
+    </div>
+
+    <script>
+        // 儲存每題的正確狀態
+        let questionStatuses = { 1: false, 2: false, 3: false, 4: false };
+
+        /**
+         * 檢查單題答案
+         * @param {number} qNum 題號 (1-4)
+         * @param {string|Array<any>} correctAnswer 正確答案
+         */
+        function checkAnswer(qNum, correctAnswer) {
+            const qBox = document.getElementById(`q${qNum}`);
+            const checkBtn = qBox.querySelector('.btn-check');
+            const redoBtn = qBox.querySelector('.btn-redo');
+            const feedbackBox = document.getElementById(`feedback${qNum}`);
+            let isCorrect = false;
+            let userAnswer = null;
+            
+            checkBtn.disabled = true;
+
+            // 1. 取得使用者答案
+            if (qNum === 1) {
+                // 多選題
+                const selected = Array.from(qBox.querySelectorAll(`input[name="q${qNum}_option"]:checked`)).map(input => input.value);
+                userAnswer = selected;
+                if (userAnswer.length === 0) {
+                    alert('請至少選擇一個答案！');
+                    checkBtn.disabled = false;
+                    return;
+                }
+            } else if (qNum === 2) {
+                // 數字輸入題 (排序概念)
+                const input1 = parseInt(document.getElementById('q2_input1').value.trim());
+                const input2 = parseInt(document.getElementById('q2_input2').value.trim());
+                userAnswer = [input1, input2];
+                if (isNaN(input1) || isNaN(input2)) {
+                    alert('請填寫所有數字！');
+                    checkBtn.disabled = false;
+                    return;
+                }
+            } else if (qNum === 3) {
+                // 填空題
+                userAnswer = document.getElementById('q3_input').value.trim();
+                if (!userAnswer) {
+                    alert('請輸入答案！');
+                    checkBtn.disabled = false;
+                    return;
+                }
+            } else if (qNum === 4) {
+                // 單選題
+                const selected = qBox.querySelector(`input[name="q${qNum}_option"]:checked`);
+                userAnswer = selected ? selected.value : null;
+                if (!userAnswer) {
+                    alert('請選擇一個答案！');
+                    checkBtn.disabled = false;
+                    return;
+                }
+            }
+
+            // 2. 比對答案
+            if (qNum === 1) {
+                // 多選題：檢查選中項目的集合是否與正確答案的集合完全一致
+                const correctSet = new Set(correctAnswer);
+                const userSet = new Set(userAnswer);
+                isCorrect = (correctSet.size === userSet.size && [...correctSet].every(value => userSet.has(value)));
+            } else if (qNum === 2) {
+                // 數字輸入題：檢查陣列順序
+                isCorrect = (userAnswer[0] === correctAnswer[0] && userAnswer[1] === correctAnswer[1]);
+            } else if (qNum === 3) {
+                // 填空題：
+                isCorrect = (userAnswer.toUpperCase() === correctAnswer.toUpperCase());
+            } else if (qNum === 4) {
+                // 單選題：
+                isCorrect = (userAnswer === correctAnswer);
+            }
+            
+            // 3. 顯示回饋
+            feedbackBox.style.display = 'block';
+            
+            if (isCorrect) {
+                feedbackBox.className = 'feedback correct';
+                feedbackBox.innerHTML = '✅ **正確！** 概念掌握得很清楚。';
+                
+                lockQuestion(qNum, true);
+                questionStatuses[qNum] = true;
+            } else {
+                feedbackBox.className = 'feedback incorrect';
+                
+                let feedbackText = '';
+                if (qNum === 1) feedbackText = '再想想，哪個排列方式通常不具形成層呢？那是單子葉植物的特徵。';
+                else if (qNum === 2) feedbackText = '請回顧文本，形成層向**外**增生<span class="keyword-green">韌皮部</span>，向**內**增生<span class="keyword-green">木質部</span>。';
+                else if (qNum === 3) feedbackText = '具形成層的植物，維管束排列整齊，圍成一圈。';
+                else if (qNum === 4) feedbackText = '莖能否加粗生長，取決於是否具有形成層。請找出不具形成層的排列方式。';
+                
+                feedbackBox.innerHTML = `❌ **錯誤！** ${feedbackText}`;
+                
+                checkBtn.style.display = 'none';
+                redoBtn.style.display = 'inline-block';
+                questionStatuses[qNum] = false;
+            }
+            
+            // 4. 更新總體狀態和導覽按鈕
+            updateQuizStatus();
+        }
+
+        /**
+         * 鎖定或解鎖本題的作答選項
+         */
+        function lockQuestion(qNum, lock) {
+            const qBox = document.getElementById(`q${qNum}`);
+            const inputs = qBox.querySelectorAll('input, select, .btn-check');
+            inputs.forEach(input => {
+                if (input.classList.contains('btn-check')) {
+                    input.style.display = lock ? 'none' : 'inline-block';
+                } else {
+                    input.disabled = lock;
+                }
+            });
+            qBox.querySelector('.btn-redo').style.display = 'none';
+        }
+
+        /**
+         * 重置本題，允許重新作答
+         */
+        function redoQuestion(qNum) {
+            const qBox = document.getElementById(`q${qNum}`);
+            const checkBtn = qBox.querySelector('.btn-check');
+            const redoBtn = qBox.querySelector('.btn-redo');
+            const feedbackBox = document.getElementById(`feedback${qNum}`);
+
+            // 重置選項或輸入框
+            if (qNum === 1) {
+                qBox.querySelectorAll(`input[name="q${qNum}_option"]`).forEach(checkbox => checkbox.checked = false);
+            } else if (qNum === 2) {
+                document.getElementById('q2_input1').value = '';
+                document.getElementById('q2_input2').value = '';
+            } else if (qNum === 3) {
+                document.getElementById('q3_input').value = '';
+            } else if (qNum === 4) {
+                qBox.querySelectorAll(`input[name="q${qNum}_option"]`).forEach(radio => radio.checked = false);
+            }
+
+            // 隱藏回饋、顯示檢查按鈕、隱藏重做按鈕
+            feedbackBox.style.display = 'none';
+            checkBtn.style.display = 'inline-block';
+            checkBtn.disabled = false;
+            redoBtn.style.display = 'none';
+
+            // 解鎖選項
+            lockQuestion(qNum, false);
+
+            // 更新狀態
+            questionStatuses[qNum] = false;
+            updateQuizStatus();
+        }
+
+        /**
+         * 更新頁面底部的總體作答狀態和導覽按鈕
+         */
+        function updateQuizStatus() {
+            const nextBtn = document.getElementById('next-page-btn');
+            const correctCountDisplay = document.getElementById('correct-count');
+            
+            const correctCount = Object.values(questionStatuses).filter(status => status).length;
+            correctCountDisplay.textContent = correctCount;
+
+            const allCorrect = correctCount === 4;
+
+            if (allCorrect) {
+                nextBtn.disabled = false;
+                nextBtn.classList.remove('disabled');
+            } else {
+                nextBtn.disabled = true;
+                nextBtn.classList.add('disabled');
+            }
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            updateQuizStatus(); 
+        });
+
+    </script>
+</body>
+</html>

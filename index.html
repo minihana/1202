@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全螢幕設計與圖片按鈕</title>
+    <style>
+        /* 確保整個頁面佔滿瀏覽器視埠 */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4; /* 輕微的背景色 */
+            color: #333;
+        }
+
+        /* 核心容器：全螢幕置中佈局 */
+        .container {
+            display: flex;
+            flex-direction: column; /* 垂直排列子元素 */
+            justify-content: center; /* 垂直置中 */
+            align-items: center; /* 水平置中 */
+            height: 100%;
+            text-align: center; /* 確保內部的文字置中 */
+            padding: 20px; /* 內邊距以防內容貼邊 */
+            box-sizing: border-box; /* 邊框和內邊距不增加總寬高 */
+        }
+
+        /* 標題樣式 */
+        .main-title {
+            font-size: 3em;
+            margin-bottom: 0.2em;
+            color: #1a1a1a;
+        }
+
+        .sub-title {
+            font-size: 1.2em;
+            margin-bottom: 30px; /* 增加副標題和按鈕間的間距 */
+            color: #555;
+        }
+
+        /* 圖片按鈕樣式 */
+        .image-button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            padding: 0; /* 移除預設的按鈕內邊距 */
+            transition: transform 0.2s, box-shadow 0.2s; /* 添加過渡效果 */
+            outline: none; /* 移除點擊時的藍色外框 */
+            display: inline-block;
+            border-radius: 10px; /* 輕微圓角 */
+        }
+
+        .image-button:hover {
+            transform: scale(1.05); /* 滑鼠懸停時放大 */
+        }
+
+        .image-button:focus {
+            box-shadow: 0 0 0 5px rgba(0, 123, 255, 0.5); /* 鍵盤焦點時顯示藍色光暈 */
+        }
+
+        .image-button img {
+            display: block;
+            width: 250px; /* 圖片寬度 (可調整) */
+            height: auto;
+            border-radius: 10px; /* 圖片繼承按鈕的圓角 */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* 輕微陰影 */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-title">點擊圖片進入</h1>
+        
+        <p class="sub-title">請點擊下方的圖片按鈕，或按下 Enter/Space 鍵。</p>
+
+        <button id="mainImageButton" class="image-button" role="button" tabindex="0" onclick="window.location.href='1.html'">
+            <img src="0.png" alt="點擊進入下一頁">
+        </button>
+    </div>
+
+    <script>
+        const button = document.getElementById('mainImageButton');
+
+        // 監聽鍵盤事件
+        document.addEventListener('keydown', (event) => {
+            // 檢查按下的鍵是否為 Enter (keyCode 13) 或 Space (keyCode 32)
+            if (event.keyCode === 13 || event.keyCode === 32) {
+                // 檢查是否有元素處於焦點狀態，且該元素是我們的按鈕
+                // 這是為了確保只有在按鈕有焦點時才觸發，但在此簡單實現中，我們讓 Enter/Space 只要按下就觸發
+                // 如果只希望按鈕有焦點時觸發，可以使用：
+                // if (document.activeElement === button && (event.keyCode === 13 || event.keyCode === 32)) {
+                
+                // 阻止預設行為 (例如 Space 鍵會滾動頁面)
+                event.preventDefault(); 
+                
+                // 觸發導航
+                window.location.href = '1.html';
+            }
+        });
+
+        // 讓頁面載入時圖片按鈕獲得焦點，以便立即使用 Enter/Space 
+        // button.focus(); // 如果不希望初始就有藍色光暈，可以註釋掉這行
+    </script>
+</body>
+</html>

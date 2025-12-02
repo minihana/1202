@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>植物的運輸：樹皮與年輪 - 學習頁面</title>
+    <style>
+        /* --- 基礎樣式與版面 (與前頁保持一致) --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #007bff;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #28a745;
+            border-left: 5px solid #28a745;
+            padding-left: 10px;
+            margin-top: 40px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+
+        /* --- 關鍵字顏色標示 --- */
+        .keyword-blue { color: #007bff; font-weight: bold; } /* 樹皮, 年輪, 形成層, 木材 */
+        .keyword-green { color: #28a745; font-weight: bold; } /* 韌皮部, 木質部 */
+        .keyword-red { color: #dc3545; font-weight: bold; } /* 養分, 枝葉枯黃而死亡 */
+        .keyword-orange { color: #fd7e14; font-weight: bold; } /* 春、夏, 秋、冬, 淺, 深 */
+
+        /* --- 內容與圖片並列佈局 --- */
+        .content-with-image {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+        .content-with-image:last-of-type {
+            border-bottom: none;
+        }
+
+        .text-content {
+            flex: 2; 
+        }
+
+        .image-content {
+            flex: 1; 
+            max-width: 300px;
+            text-align: center;
+        }
+        
+        .image-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- 練習題樣式 --- */
+        .quiz-section {
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            border: 1px solid #ced4da;
+        }
+
+        .question-box {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background-color: #fff;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #495057;
+        }
+
+        /* 按鈕樣式 */
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+            transition: background-color 0.2s, opacity 0.2s;
+        }
+
+        .btn-check {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-check:disabled {
+            background-color: #adb5bd;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-redo {
+            background-color: #ffc107;
+            color: #333;
+            margin-left: 10px;
+        }
+        
+        /* --- 回饋區塊樣式 (正確/錯誤) --- */
+        .feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none; 
+            transition: all 0.3s ease;
+        }
+
+        .correct {
+            border: 2px solid #28a745; 
+            background-color: #d4edda; 
+            color: #155724;
+        }
+
+        .incorrect {
+            border: 2px solid #dc3545; 
+            background-color: #f8d7da; 
+            color: #721c24;
+        }
+
+        /* --- 頁尾導覽區塊 --- */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            transition: background-color 0.2s, opacity 0.2s;
+        }
+
+        .nav-prev {
+            background-color: #6c757d;
+        }
+        
+        .nav-prev:hover {
+            background-color: #5a6268;
+        }
+
+        .nav-next {
+            background-color: #007bff;
+        }
+
+        .nav-next:hover:not(:disabled) {
+            background-color: #0056b3;
+        }
+
+        .nav-next:disabled {
+            background-color: #adb5bd;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>植物的運輸：樹皮與年輪</h1>
+
+        <section class="content-with-image">
+            <div class="text-content">
+                <h2>樹皮與木材的構成</h2>
+                <p>
+                    <span class="keyword-blue">樹皮</span>是樹幹的保護層，包含<span class="keyword-green">韌皮部</span>及其外圍構造。當樹木逐年成長，<span class="keyword-blue">形成層</span>內側的<span class="keyword-green">木質部</span>會逐漸堆積形成<span class="keyword-blue">木材</span>。
+                </p>
+            </div>
+            <div class="image-content">
+                <img src="3_1.png" alt="樹幹橫切面結構圖">
+            </div>
+        </section>
+
+        <section class="content-with-image">
+            <div class="text-content">
+                <h2>年輪的形成原因</h2>
+                <p>
+                    <span class="keyword-orange">春、夏</span>氣候溫暖，雨量豐富，細胞生長速度較快，使得此時所長出的<span class="keyword-green">木質部</span>細胞比較<span class="keyword-orange">大</span>，形成的<span class="keyword-blue">木材</span>顏色比較<span class="keyword-orange">淺</span>； 到了<span class="keyword-orange">秋、冬</span>，氣候寒冷乾燥， 細胞生長速度較慢，使得此時所長出的<span class="keyword-green">木質部</span>細胞比較<span class="keyword-orange">小</span>，形成的<span class="keyword-blue">木材</span>顏色比較<span class="keyword-orange">深</span>。隨著一年四季的更迭，在樹幹、樹枝的橫切面，會形成深、淺對比明顯的環紋，稱為<span class="keyword-blue">年輪</span>。
+                </p>
+            </div>
+            <div class="image-content">
+                <img src="3_2.png" alt="年輪深淺對比示意圖">
+            </div>
+        </section>
+
+        <section class="content-with-image">
+            <div class="text-content">
+                <h2>樹皮被啃食的後果</h2>
+                <p>
+                    <span class="keyword-red">樹皮</span>包含<span class="keyword-green">韌皮部</span>，當樹皮遭松鼠啃食一圈之後，<span class="keyword-green">韌皮部</span>遭到破壞，<span class="keyword-red">養分</span>無法運送到根部，使根部因缺乏<span class="keyword-red">養分</span>而壞死，進而失去吸收水分的功能，於是造成柳杉<span class="keyword-red">枝葉枯黃而死亡</span>；而神木中心的部分是<span class="keyword-green">不具運輸功能的老化木質部</span>，所以即使樹幹中空仍可以存活，在大自然中也可看見樹幹中空卻仍然生長的樹木。
+                </p>
+            </div>
+            <div class="image-content">
+                <img src="3_3.png" alt="樹幹中空的神木示意圖">
+            </div>
+        </section>
+
+
+        <section class="quiz-section">
+            <h2>🧪 互動練習題</h2>
+            
+            <div class="question-box" id="q1">
+                <div class="question-text">Q1. 樹幹中心被蛀空的神木仍能存活，主要是因為：</div>
+                <label><input type="radio" name="q1_option" value="A"> A. 韌皮部細胞具有儲存功能</label>
+                <label><input type="radio" name="q1_option" value="B"> B. 中空處仍有少量形成層</label>
+                <label><input type="radio" name="q1_option" value="C"> C. 中心部分是老化且不具運輸功能的木質部</label>
+                <button class="btn btn-check" onclick="checkAnswer(1, 'C')">檢查答案</button>
+                <button class="btn btn-redo" onclick="redoQuestion(1)" style="display: none;">重做本題</button>
+                <div class="feedback" id="feedback1"></div>
+            </div>
+
+            <div class="question-box" id="q2">
+                <div class="question-text">Q2. <span class="keyword-orange">秋、冬</span>季節所形成的<span class="keyword-green">木質部</span>，其細胞大小與顏色分別是<span class="keyword-orange">什麼</span>與<span class="keyword-orange">什麼</span>？ (請以「小、深」格式回答)</div>
+                <input type="text" id="q2_input" placeholder="請輸入答案" style="padding: 5px;">
+                <button class="btn btn-check" onclick="checkAnswer(2, '小、深')">檢查答案</button>
+                <button class="btn btn-redo" onclick="redoQuestion(2)" style="display: none;">重做本題</button>
+                <div class="feedback" id="feedback2"></div>
+            </div>
+
+            <div class="question-box" id="q3">
+                <div class="question-text">Q3. (判斷題) 松鼠啃食樹皮導致柳杉死亡，是因為根部無法從受損的韌皮部吸收到水分。</div>
+                <label><input type="radio" name="q3_option" value="True"> 是</label>
+                <label><input type="radio" name="q3_option" value="False"> 否</label>
+                <button class="btn btn-check" onclick="checkAnswer(3, 'False')">檢查答案</button>
+                <button class="btn btn-redo" onclick="redoQuestion(3)" style="display: none;">重做本題</button>
+                <div class="feedback" id="feedback3"></div>
+            </div>
+
+            <div class="question-box" id="q4">
+                <div class="question-text">Q4. 請依據樹皮被啃食導致死亡的順序排列事件：</div>
+                <p>
+                    1. 根部因缺乏<span class="keyword-red">養分</span>而壞死 <select id="q4_select1"><option value="">請選擇</option><option value="2">2</option><option value="3">3</option></select> <br>
+                    2. <span class="keyword-green">韌皮部</span>遭到破壞 <select id="q4_select2"><option value="">請選擇</option><option value="1">1</option><option value="2">2</option></select> <br>
+                    3. 失去吸收水分的功能 <select id="q4_select3"><option value="">請選擇</option><option value="3">3</option><option value="4">4</option></select> <br>
+                    4. 柳杉枝葉枯黃而<span class="keyword-red">死亡</span> <select id="q4_select4"><option value="">請選擇</option><option value="3">3</option><option value="4">4</option></select> 
+                </p>
+                <button class="btn btn-check" onclick="checkAnswer(4, ['2', '1', '3', '4'])">檢查答案</button>
+                <button class="btn btn-redo" onclick="redoQuestion(4)" style="display: none;">重做本題</button>
+                <div class="feedback" id="feedback4"></div>
+            </div>
+            
+            <p style="text-align: center; font-style: italic; color: #555;">(您已答對 <span id="correct-count">0</span> / 4 題)</p>
+        </section>
+
+        <div class="navigation">
+            <a href="2.html" class="nav-btn nav-prev">← 上一頁</a>
+            <a href="./4.html" id="next-page-btn" class="nav-btn nav-next disabled" disabled>下一頁 →</a>
+        </div>
+    </div>
+
+    <script>
+        // 儲存每題的正確狀態
+        let questionStatuses = { 1: false, 2: false, 3: false, 4: false };
+
+        /**
+         * 檢查單題答案
+         */
+        function checkAnswer(qNum, correctAnswer) {
+            const qBox = document.getElementById(`q${qNum}`);
+            const checkBtn = qBox.querySelector('.btn-check');
+            const redoBtn = qBox.querySelector('.btn-redo');
+            const feedbackBox = document.getElementById(`feedback${qNum}`);
+            let isCorrect = false;
+            let userAnswer = null;
+            
+            checkBtn.disabled = true;
+
+            // 1. 取得使用者答案
+            if (qNum === 1 || qNum === 3) {
+                // 單選/判斷題
+                const selected = qBox.querySelector(`input[name="q${qNum}_option"]:checked`);
+                userAnswer = selected ? selected.value : null;
+                if (!userAnswer) {
+                    alert('請選擇一個答案！');
+                    checkBtn.disabled = false;
+                    return;
+                }
+            } else if (qNum === 2) {
+                // 填空題
+                userAnswer = document.getElementById('q2_input').value.trim().replace(/\s/g, ''); // 移除空格
+                if (!userAnswer) {
+                    alert('請輸入答案！');
+                    checkBtn.disabled = false;
+                    return;
+                }
+            } else if (qNum === 4) {
+                // 排序/配對題
+                const input1 = document.getElementById('q4_select1').value; // 正確應為 2
+                const input2 = document.getElementById('q4_select2').value; // 正確應為 1
+                const input3 = document.getElementById('q4_select3').value; // 正確應為 3
+                const input4 = document.getElementById('q4_select4').value; // 正確應為 4
+                userAnswer = [input2, input1, input3, input4]; // 實際答案順序：2(韌皮部破壞), 1(根部壞死), 3(失吸水), 4(死亡)
+                
+                if (!input1 || !input2 || !input3 || !input4) {
+                    alert('請完成所有選項的選擇！');
+                    checkBtn.disabled = false;
+                    return;
+                }
+            }
+
+            // 2. 比對答案
+            if (qNum === 2) {
+                // 填空題：
+                isCorrect = (userAnswer === correctAnswer);
+            } else if (qNum === 4) {
+                // 排序題：檢查陣列順序
+                isCorrect = JSON.stringify(userAnswer) === JSON.stringify(correctAnswer);
+            } else {
+                // 單選/判斷題：
+                isCorrect = (userAnswer === correctAnswer);
+            }
+            
+            // 3. 顯示回饋
+            feedbackBox.style.display = 'block';
+            
+            if (isCorrect) {
+                feedbackBox.className = 'feedback correct';
+                feedbackBox.innerHTML = '✅ **正確！** 概念掌握得很清楚。';
+                
+                lockQuestion(qNum, true);
+                questionStatuses[qNum] = true;
+            } else {
+                feedbackBox.className = 'feedback incorrect';
+                
+                let feedbackText = '';
+                if (qNum === 1) feedbackText = '請回顧文本，樹幹中心老化木質部的功能是什麼？';
+                else if (qNum === 2) feedbackText = '秋、冬生長慢，細胞體積小，顏色較深。請確認您的答案格式。';
+                else if (qNum === 3) feedbackText = '根部是缺乏**養分**而壞死，進而才失去吸收**水分**的功能。';
+                else if (qNum === 4) feedbackText = '順序是：破壞韌皮部 → 養分無法輸送 → 根部壞死 → 失去吸水功能 → 死亡。';
+                
+                feedbackBox.innerHTML = `❌ **錯誤！** ${feedbackText}`;
+                
+                checkBtn.style.display = 'none';
+                redoBtn.style.display = 'inline-block';
+                questionStatuses[qNum] = false;
+            }
+            
+            // 4. 更新總體狀態和導覽按鈕
+            updateQuizStatus();
+        }
+
+        /**
+         * 鎖定或解鎖本題的作答選項
+         */
+        function lockQuestion(qNum, lock) {
+            const qBox = document.getElementById(`q${qNum}`);
+            const inputs = qBox.querySelectorAll('input, select, .btn-check');
+            inputs.forEach(input => {
+                if (input.classList.contains('btn-check')) {
+                    input.style.display = lock ? 'none' : 'inline-block';
+                } else {
+                    input.disabled = lock;
+                }
+            });
+            qBox.querySelector('.btn-redo').style.display = 'none';
+        }
+
+        /**
+         * 重置本題，允許重新作答
+         */
+        function redoQuestion(qNum) {
+            const qBox = document.getElementById(`q${qNum}`);
+            const checkBtn = qBox.querySelector('.btn-check');
+            const redoBtn = qBox.querySelector('.btn-redo');
+            const feedbackBox = document.getElementById(`feedback${qNum}`);
+
+            // 重置選項或輸入框
+            if (qNum === 1 || qNum === 3) {
+                qBox.querySelectorAll(`input[name="q${qNum}_option"]`).forEach(radio => radio.checked = false);
+            } else if (qNum === 2) {
+                document.getElementById('q2_input').value = '';
+            } else if (qNum === 4) {
+                document.getElementById('q4_select1').value = '';
+                document.getElementById('q4_select2').value = '';
+                document.getElementById('q4_select3').value = '';
+                document.getElementById('q4_select4').value = '';
+            }
+
+            // 隱藏回饋、顯示檢查按鈕、隱藏重做按鈕
+            feedbackBox.style.display = 'none';
+            checkBtn.style.display = 'inline-block';
+            checkBtn.disabled = false;
+            redoBtn.style.display = 'none';
+
+            // 解鎖選項
+            lockQuestion(qNum, false);
+
+            // 更新狀態
+            questionStatuses[qNum] = false;
+            updateQuizStatus();
+        }
+
+        /**
+         * 更新頁面底部的總體作答狀態和導覽按鈕
+         */
+        function updateQuizStatus() {
+            const nextBtn = document.getElementById('next-page-btn');
+            const correctCountDisplay = document.getElementById('correct-count');
+            
+            const correctCount = Object.values(questionStatuses).filter(status => status).length;
+            correctCountDisplay.textContent = correctCount;
+
+            const allCorrect = correctCount === 4;
+
+            if (allCorrect) {
+                nextBtn.disabled = false;
+                nextBtn.classList.remove('disabled');
+            } else {
+                nextBtn.disabled = true;
+                nextBtn.classList.add('disabled');
+            }
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            updateQuizStatus(); 
+        });
+
+    </script>
+</body>
+</html>
